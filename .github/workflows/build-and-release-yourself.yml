@@ -106,8 +106,8 @@ jobs:
 
     - name: Download Decrypted Spotify Package
         run: |
-          wget -O Spotify.ipa "https://github.com"
-          echo "SPOTIFY_VERSION=9.0.0" >> $GITHUB_ENV
+          wget -O Spotify.ipa "https://github.com/Realttyrone/test/releases/download/v1.0-base/com.spotify.client_v9.2.8_und3fined.ipa"
+          echo "SPOTIFY_VERSION=9.2.8" >> $GITHUB_ENV
           echo "SPOTIFY_PACKAGE=Spotify.ipa" >> $GITHUB_ENV
 
     - name: Setup insert-dylib
@@ -206,11 +206,4 @@ jobs:
           "$SWIFTPROTOBUF_ROOTFUL" "$SWIFTPROTOBUF_ROOTLESS" \
           --clobber
 
-    - name: Upload Packages to Telegram
-      env:
-        API_ID: ${{ secrets.API_ID }}
-        API_HASH: ${{ secrets.API_HASH }}
-        BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-        EEVEESPOTIFY_CHANNEL_ID: ${{ secrets.EEVEESPOTIFY_CHANNEL_ID }}
-        EEVEESPOTIFY_CHANNEL_ACCESS_HASH: ${{ secrets.EEVEESPOTIFY_CHANNEL_ACCESS_HASH }}
-      run: ./Tools/TelegramUploadEeveeSpotify
+  
